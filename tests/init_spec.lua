@@ -13,7 +13,8 @@ describe("keys", function()
     vim.g.maplocalleader = "\\"
     Keys.refresh()
     assert.equals("<leader>ff", Keys.store_form({ "<Space>", "f", "f" }))
-    assert.equals("<localleader>x", Keys.store_form({ "\\", "x" }))
+    -- keytrans("\\") is "\\" up to Neovim 0.12 and "<Bslash>" from 0.13
+    assert.equals("<localleader>x", Keys.store_form({ vim.fn.keytrans("\\"), "x" }))
     assert.equals("d<Space>", Keys.store_form({ "d", "<Space>" }))
     assert.equals("<leader>ff", Keys.from_raw("<Space>ff"))
     assert.same({ "<Space>" }, Keys.from_notation("<leader>"))

@@ -183,7 +183,7 @@ describe("recorder", function()
     vim.g.maplocalleader = "\\"
     local r = make({ prefixes = { ">", "<localleader>", "j" } })
     r.feed("n", ">", ">", ">", "i", "p")
-    r.feed("n", { "\\", "x" })
+    r.feed("n", { vim.fn.keytrans("\\"), "x" }) -- "\\" or "<Bslash>" depending on the version
     r.feed("n", "j", "j")
     assert.same({ "n:>>", "n:>ip", "n:<localleader>x" }, r.commits)
   end)
